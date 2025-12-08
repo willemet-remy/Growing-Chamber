@@ -19,7 +19,7 @@ This project automates a growing chamber gas exchange system. The final aim is t
 ## Hardware
 - **Microcontroller**: Arduino Nano ESP32
 - **PCB Design**: Available in `Fusion 360/` folder
-- **Components**: See Fusion 360 project files for detailed BOM
+- **Components**: See Fusion 360 project files 
 
 ## Features
 - Automated gas exchange control
@@ -29,26 +29,15 @@ This project automates a growing chamber gas exchange system. The final aim is t
 ## Getting Started
 
 ### Prerequisites
-- PlatformIO (VSCode extension or CLI)
+- PlatformIO 
 - Arduino Nano ESP32 board
-- Required libraries (auto-installed via platformio.ini)
-
-### Build & Upload
-```sh
-platformio run --target upload
-```
-
-### Monitor Serial Output
-```sh
-platformio device monitor
-```
 
 ## Authors
 - **Rémy Willemet** - Remy.Willemet@ilvo.vlaanderen.be
 - **Rens Accou**
 
 ## License
-MIT License - See LICENSE file for details
+MIT License 
 
 ## Status
 🚧 In Progress

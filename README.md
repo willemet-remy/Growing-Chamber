@@ -1,39 +1,55 @@
-# Description
-This project is an automation of a growing chamber gaz exchange system
-The final aim of this project is the creation of an automated and flexible units of growing chamber coupled with a gaz analyser system. The machines, the numbers of growing units being flexible as well as the analyzing time
+# Growing Chamber Gas Exchange System Automation
 
-# Repository 
-Project Overview
+## Description
+This project automates a growing chamber gas exchange system. The final aim is to create automated and flexible growing chamber units coupled with a gas analyzer system. The system supports multiple machines and growing units with flexible analyzing intervals.
 
-# Authors
-Rémy Willemet
-Rens Accou
+## Repository Structure
+```
+├── src/                 # Main source code
+│   ├── Blynk_Eduoram/  # Blynk IoT integration
+│   ├── Blynk_Wifi/     # WiFi connectivity
+│   └── MCP_test/       # MCP sensor testing
+├── include/            # Project header files
+├── lib/                # Custom libraries
+├── test/               # Unit tests
+├── Fusion 360/         # Hardware design files (PCB & 3D models)
+└── platformio.ini      # PlatformIO configuration
+```
 
+## Hardware
+- **Microcontroller**: Arduino Nano ESP32
+- **PCB Design**: Available in `Fusion 360/` folder
+- **Components**: See Fusion 360 project files for detailed BOM
 
-# Code language
-C/C++
+## Features
+- Automated gas exchange control
+- WiFi connectivity via ESP32
+- Blynk IoT integration for remote monitoring
 
+## Getting Started
 
-# Structure and configuration
+### Prerequisites
+- PlatformIO (VSCode extension or CLI)
+- Arduino Nano ESP32 board
+- Required libraries (auto-installed via platformio.ini)
 
+### Build & Upload
+```sh
+platformio run --target upload
+```
 
-# Status
-In progress
+### Monitor Serial Output
+```sh
+platformio device monitor
+```
 
-# License
-MIT license
+## Authors
+- **Rémy Willemet** - Remy.Willemet@ilvo.vlaanderen.be
+- **Rens Accou**
 
-# Contacts
+## License
+MIT License - See LICENSE file for details
 
-Rémy Willemet
-Remy.Willemet@ilvo.vlaanderen.be
+## Status
+🚧 In Progress
 
-Rens Accou 
-
-
-
-
-
-
-Eric Laloy
-elaloy@sckcen.be

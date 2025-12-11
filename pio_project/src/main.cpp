@@ -1,7 +1,8 @@
 #include <Arduino.h>
 #include "config.h"
 #include "mcp_controller.h"
-#include "wifi_eduroam.h"
+#include "wifi_hotspot.h"
+//#include "wifi_eduroam.h" // problem with credential
 
 void setup() {
     Serial.begin(115200);
@@ -14,7 +15,7 @@ void setup() {
 
     // Wifi Ediroam UGent initiation
     Serial.println("Wifi initiation");
-    wifi_init();
+    wifi_hotspot_init();
     Serial.println("Wifi initialized");
 }
 

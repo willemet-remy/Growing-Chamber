@@ -1,14 +1,21 @@
 #include <Arduino.h>
 #include "config.h"
 #include "mcp_controller.h"
+#include "wifi_eduroam.h"
 
 void setup() {
     Serial.begin(115200);
     delay(2000);
 
+    // Initiation MCP 
     Serial.println("Initiation");
     mcpInit();
     Serial.println("MCP initialized");
+
+    // Wifi Ediroam UGent initiation
+    Serial.println("Wifi initiation");
+    wifi_init();
+    Serial.println("Wifi initialized");
 }
 
 void loop() {

@@ -14,6 +14,6 @@ void mcpInit() {
 }
 
 void mcpWritePin(int pin, bool state) {
-    serial.println("MCP pin " + String(pin) + " state " + String(state));
+    Serial.println("MCP pin " + String(pin) + " state " + String(state));
     mcp.digitalWrite(pin, state);
 }

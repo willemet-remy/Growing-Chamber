@@ -5,15 +5,15 @@ This project automates a growing chamber gas exchange system. The final aim is t
 
 ## Repository Structure
 ```
-├── src/                 # Main source code
-│   ├── Blynk_Eduoram/  # Blynk IoT integration
-│   ├── Blynk_Wifi/     # WiFi connectivity
-│   └── MCP_test/       # MCP sensor testing
-├── include/            # Project header files
-├── lib/                # Custom libraries
-├── test/               # Unit tests
+
+├── pio_poject          # pio project code
+    ├── include/            # Project header files
+    ├── lib/                # Custom libraries
+    ├── test/               # Unit tests
+    ├── src/                # Main source code
+    └── platformio.ini      # PlatformIO configuration
 ├── Fusion 360/         # Hardware design files (PCB & 3D models)
-└── platformio.ini      # PlatformIO configuration
+└── PCB_V1/             # KiCad pcb development
 ```
 
 ## Hardware

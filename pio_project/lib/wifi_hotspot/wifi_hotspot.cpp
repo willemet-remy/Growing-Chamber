@@ -31,7 +31,7 @@ String readSerialLine(unsigned long timeoutMs = 15000, bool echo = false, char m
     return s;
 }
 
-void wifi_hotspot_init() {
+bool wifi_hotspot_init() {
 
     String ssid     = DEFAULT_SSID;
     String password = DEFAULT_PASSWORD;
@@ -72,10 +72,16 @@ void wifi_hotspot_init() {
         Serial.println();
         Serial.print(n + 1);
         Serial.println(": Rescan");
-        Serial.println("Enter option number (0 = default, last = Rescan):");
+        Serial.println();
+        Serial.println("Enter option number (or 'c' to cancel and use Network AP):");
 
         String input = readSerialLine(30000, true, 0);
         input.trim();
+
+        if (input.equalsIgnoreCase("c")) {
+            Serial.println("User cancelled WiFi selection.");
+            return false; // caller will fallback to Network AP
+        }
 
         // Handle user selection
         if (input.length() == 0 || input.toInt() == 0) {
@@ -143,6 +149,26 @@ void wifi_hotspot_init() {
         if (WiFi.status() == WL_CONNECTED) {
             break;
         }
+
+        // If we get here and are not connected, give user a chance to cancel
+        Serial.println();
+        Serial.println("Unable to connect after attempts. Type 'r' to rescan, 'c' to cancel and use Network AP, or press Enter to retry with defaults:");
+        String cmd = readSerialLine(15000, true, 0);
+        cmd.trim();
+        if (cmd.equalsIgnoreCase("c")) {
+            Serial.println("User requested cancel. Falling back to Network AP.");
+            return false;
+        } else if (cmd.equalsIgnoreCase("r")) {
+            Serial.println("Rescanning...");
+            ssid     = DEFAULT_SSID;
+            password = DEFAULT_PASSWORD;
+            continue;
+        } else {
+            Serial.println("Retrying with default credentials...");
+            ssid     = DEFAULT_SSID;
+            password = DEFAULT_PASSWORD;
+            continue;
+        }
     }
 
     // Connected successfully  
@@ -150,6 +176,7 @@ void wifi_hotspot_init() {
     Serial.println("WiFi connected.");
     Serial.print("IP address: ");
     Serial.println(WiFi.localIP());
+    return true;
 }
 
 

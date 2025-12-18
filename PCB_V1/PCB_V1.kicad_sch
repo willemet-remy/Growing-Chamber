@@ -6896,7 +6896,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 61.976 105.156 0)
 			(effects
 				(font
@@ -7387,7 +7387,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 144.526 70.866 0)
 			(effects
 				(font
@@ -7543,7 +7543,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 106.426 39.116 0)
 			(effects
 				(font
@@ -7612,7 +7612,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 145.796 39.116 0)
 			(effects
 				(font
@@ -8275,7 +8275,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 26.416 39.116 0)
 			(effects
 				(font
@@ -8501,7 +8501,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 23.876 105.156 0)
 			(effects
 				(font
@@ -8570,7 +8570,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 103.886 105.156 0)
 			(effects
 				(font
@@ -10054,7 +10054,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 105.156 70.866 0)
 			(effects
 				(font
@@ -10396,7 +10396,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 63.246 70.866 0)
 			(effects
 				(font
@@ -10465,7 +10465,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 23.876 138.176 0)
 			(effects
 				(font
@@ -11230,7 +11230,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 183.896 39.116 0)
 			(effects
 				(font
@@ -11929,7 +11929,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 64.516 39.116 0)
 			(effects
 				(font
@@ -12370,7 +12370,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 182.626 70.866 0)
 			(effects
 				(font
@@ -13011,7 +13011,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 143.256 105.156 0)
 			(effects
 				(font
@@ -14292,7 +14292,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 25.146 70.866 0)
 			(effects
 				(font
@@ -14514,7 +14514,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 61.976 138.176 0)
 			(effects
 				(font

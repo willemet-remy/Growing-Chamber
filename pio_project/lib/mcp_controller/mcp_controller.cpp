@@ -3,43 +3,47 @@
 
 Adafruit_MCP23X17 mcp;
 
-// Scan I2C bus for MCP23X17 devices
-void scanI2C() {
+// Scan I2C bus for MCP23X17 devices and return the first address found, or -1 if none.
+int scanI2C() {
     Serial.println("Scanning I2C bus for MCP23017 devices...");
     int deviceCount = 0;
-    
+    int firstAddr = -1;
+
     for (uint8_t addr = 0x20; addr <= 0x27; addr++) {
         Wire.beginTransmission(addr);
         if (Wire.endTransmission() == 0) {
             Serial.println("Found MCP23017 at address: 0x" + String(addr, HEX));
+            if (firstAddr == -1) firstAddr = addr;
             deviceCount++;
         }
     }
-    
     if (deviceCount == 0) {
-        Serial.println("ERROR: No MCP23X17 devices found!");
-        Serial.println("Restarting ESP32...");
-        delay(2000);
-        ESP.restart();
+        return -1;
     } else {
-        Serial.println("Found " + String(deviceCount) + " MCP23017 device(s)");
+        return firstAddr;
     }
 }
 
 void mcpInit() {
     Wire.begin();
-    
-    // Scan for devices first
-    scanI2C();
 
-    // Initialize MCP at default address 0x20
-    if (!mcp.begin_I2C(0x20)) {
-        Serial.println("MCP23X17 initialization failed!");
+    // Scan for devices first and get address
+    int addr = scanI2C();
+
+    if (addr < 0) {
+        Serial.println("No MCP device found. Restarting microcrontroller...");
         delay(2000);
         ESP.restart();
     }
-    
-    // Set all pins to LOW
+
+    Serial.print("Initializing MCP at address 0x"); Serial.println(addr, HEX);
+    if (!mcp.begin_I2C((uint8_t)addr)) {
+        Serial.println("MCP23X17 initialization failed at that address! Restarting microcrontroller...");
+        delay(2000);
+        ESP.restart();
+    }
+
+    // Set all pins to OUTPUT and LOW
     for (int i = 0; i < 16; i++) {
         mcp.pinMode(i, OUTPUT);
         mcp.digitalWrite(i, LOW);

@@ -102,6 +102,7 @@ void wifi_hotspot_init() {
         ESP.restart();
     }
 
+    Serial.println();
     Serial.println("WiFi connected.");
     Serial.print("IP address: ");
     Serial.println(WiFi.localIP());

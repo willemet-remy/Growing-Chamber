@@ -25,20 +25,6 @@ void setup() {
 void loop() {
     // Run Blynk housekeeping
     blynk_run();
-
-    for (int pin = 0; pin < 25; pin++) {
-        Serial.print("Turning ON pin: ");
-        Serial.println(pin);
-
-        digitalWrite(ARDUINO_BLINK_PIN, HIGH);
-        mcpWritePin(pin, HIGH);
-        delay(2000);
-
-        digitalWrite(ARDUINO_BLINK_PIN, LOW);
-        mcpWritePin(pin, LOW);
-        delay(500);
-    }
-
     // Small pause before next cycle
-    delay(1000);
+    delay(500);
 }

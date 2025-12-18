@@ -2,111 +2,156 @@
 #include "wifi_hotspot.h"
 
 // Default credentials used when user doesn't pick a network or provides no password.
-String ssid = "Proximus-Home-612561"; // default SSID
-String password = "[REDACTED_PASSWORD]"; // default password
+const String DEFAULT_SSID = "Proximus-Home-612561"; // default SSID
+const String DEFAULT_PASSWORD = "[REDACTED_PASSWORD]"; // default password
 uint8_t counter = 0;
 
 // Read a line from Serial with timeout (ms). Returns empty string on timeout.
-String readSerialLine(unsigned long timeoutMs = 30000) {
+String readSerialLine(unsigned long timeoutMs = 15000, bool echo = false, char maskChar = 0) {
     String s;
     unsigned long start = millis();
     while (millis() - start < timeoutMs) {
         while (Serial.available()) {
             char c = (char)Serial.read();
             if (c == '\r') continue; // ignore
-            if (c == '\n') return s;
+            if (c == '\n') {
+                Serial.println();
+                return s;
+            }
             s += c;
+            if (maskChar) {
+                Serial.print(maskChar);
+            } else if (echo) {
+                Serial.print(c);
+            }
         }
         delay(10);
     }
+    Serial.println();
     return s;
 }
 
 void wifi_hotspot_init() {
-    WiFi.disconnect(); // disconnect to wifi
-    delay(1000); // give time for disconnect to take effect
+
+    String ssid     = DEFAULT_SSID;
+    String password = DEFAULT_PASSWORD;
+
+    WiFi.disconnect(true);
+    delay(1000);
     WiFi.mode(WIFI_STA);
 
-    // Scanning wifi
-    Serial.println("Scanning for WiFi networks...");
-    int n = WiFi.scanNetworks();
-    Serial.println("Scan done.");
-    if (n == 0) {
-        Serial.println("No networks found.");
-    } else {
+    while (true) {
+
+        // WiFi networks
+        Serial.println("Scanning for WiFi networks...");
+        int n = WiFi.scanNetworks();
+
+        // No networks found → rescan only
+        if (n == 0) {
+            Serial.println("No WiFi networks found. Rescanning...");
+            delay(2000);
+            continue;
+        }
+
+        // Show available networks
         Serial.print(n);
         Serial.println(" networks found:");
-        for (int i = 0; i < n; ++i) {
+
+        for (int i = 0; i < n; i++) {
             Serial.print(i + 1);
             Serial.print(": ");
             Serial.print(WiFi.SSID(i));
-            Serial.print(" (RSSI: ");
+            Serial.print(" (RSSI ");
             Serial.print(WiFi.RSSI(i));
-            Serial.print("dBm) ");
-            Serial.print((WiFi.encryptionType(i) == WIFI_AUTH_OPEN) ? "Open" : "Encrypted");
-            Serial.println();
+            Serial.print(" dBm) ");
+            Serial.println(
+                WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "Open" : "Encrypted"
+            );
         }
 
-        // Offer interactive selection via Serial
         Serial.println();
-        Serial.println("Enter network number to use it, or 0 to use default credentials (timeout 30s):");
-        String input = readSerialLine(30000);
+        Serial.print(n + 1);
+        Serial.println(": Rescan");
+        Serial.println("Enter option number (0 = default, last = Rescan):");
+
+        String input = readSerialLine(30000, true, 0);
         input.trim();
-        if (input.length() == 0) {
-            Serial.println("No selection made. Using default credentials.");
-        } else {
+
+        // Handle user selection
+        if (input.length() == 0 || input.toInt() == 0) {
+            Serial.println("Using default credentials.");
+            ssid     = DEFAULT_SSID;
+            password = DEFAULT_PASSWORD;
+        } 
+        else {
             int choice = input.toInt();
-            if (choice <= 0 || choice > n) {
-                Serial.println("Invalid choice. Using default credentials.");
-            } else {
-                int idx = choice - 1;
-                String chosenSSID = WiFi.SSID(idx);
-                bool isOpen = (WiFi.encryptionType(idx) == WIFI_AUTH_OPEN);
-                Serial.print("You chose: "); Serial.println(chosenSSID);
-                if (!isOpen) {
-                    Serial.println("Network appears encrypted. Enter password (or leave empty to use default):");
-                    String pwd = readSerialLine(30000);
-                    pwd.trim();
-                    if (pwd.length() == 0) {
-                        Serial.println("No password entered. Falling back to default credentials.");
-                    } else {
-                        ssid = chosenSSID;
-                        password = pwd;
-                    }
+
+            if (choice == n + 1) {
+                Serial.println("Rescanning...");
+                continue;
+            }
+
+            if (choice < 1 || choice > n) {
+                Serial.println("Invalid choice. Rescanning...");
+                continue;
+            }
+
+            int idx = choice - 1;
+            ssid = WiFi.SSID(idx);
+
+            if (WiFi.encryptionType(idx) == WIFI_AUTH_OPEN) {
+                password = "";
+                Serial.println("Open network selected.");
+            } 
+            else {
+                Serial.println("Encrypted network. Enter password (leave empty for default):");
+                String pwd = readSerialLine(30000, false, '*');
+                pwd.trim();
+
+                if (pwd.length() == 0) {
+                    Serial.println("Using default credentials.");
+                    ssid     = DEFAULT_SSID;
+                    password = DEFAULT_PASSWORD;
                 } else {
-                    // Open network — no password
-                    ssid = chosenSSID;
-                    password = "";
+                    password = pwd;
                 }
             }
         }
+
+        // Attempt WiFi connection
+        Serial.println("Connecting to WiFi: " + ssid);
+        WiFi.begin(ssid.c_str(), password.length() ? password.c_str() : nullptr);
+
+        int retries = 0;
+        while (WiFi.status() != WL_CONNECTED && retries < 30) {
+            delay(2000);
+            Serial.print(WiFi.status());
+            retries++;
+
+            if (WiFi.status() == WL_CONNECTION_LOST ||
+                WiFi.status() == WL_CONNECT_FAILED ||
+                WiFi.status() == WL_NO_SSID_AVAIL) {
+
+                Serial.println();
+                Serial.println("Connection failed. Rescanning networks...");
+                ssid     = DEFAULT_SSID;
+                password = DEFAULT_PASSWORD;
+                break;
+            }
+        }
+
+        if (WiFi.status() == WL_CONNECTED) {
+            break;
+        }
     }
 
-    //Wifi connection
-    Serial.println("Connecting to WiFi network: " + ssid);
-    if (password.length()) {
-        WiFi.begin(ssid.c_str(), password.c_str());
-    } else {
-        WiFi.begin(ssid.c_str());
-    }
-
-    int retries = 0;
-    while (WiFi.status() != WL_CONNECTED && retries < 60) {
-        delay(2000);
-        Serial.print(WiFi.status());
-        retries++;
-    }
-
-    if(WiFi.status() != WL_CONNECTED){
-        Serial.println("Failed to connect to WiFi. Restarting...");
-        ESP.restart();
-    }
-
+    // Connected successfully  
     Serial.println();
     Serial.println("WiFi connected.");
     Serial.print("IP address: ");
     Serial.println(WiFi.localIP());
 }
+
 
 void wifi_hotspot_status() {
     wl_status_t s = WiFi.status();

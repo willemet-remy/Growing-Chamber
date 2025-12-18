@@ -1,5 +1,6 @@
 #include "blynk_controller.h"
 #include <BlynkSimpleEsp32.h>
+#include "mcp_controller.h"
 
 // Blynk credentials (keep secret in real project or use platformio build flags)
 static const char* BLYNK_AUTH_TOKEN = "[REDACTED_TOKEN]";
@@ -41,6 +42,28 @@ void blynk_run() {
             }
             _lastReconnectAttempt = now;
         }
+    }
+}
+
+// Handle any virtual pin write that doesn't have a dedicated handler
+BLYNK_WRITE_DEFAULT() {
+    int vpin = request.pin; // Virtual pin number, e.g. 1 for V1
+
+    // Map V1..V16 -> MCP pins 0..15
+    if (vpin >= 0 && vpin <= 15) {
+        int mcpPin = vpin ;
+
+        // Determine boolean state from first parameter (widgets usually send 0 or 1)
+        bool state = false;
+        if (param.asInt() != 0) state = true;
+
+        Serial.print("MCP pin activation: "); Serial.print(vpin);
+        Serial.print(" pin status: "); Serial.println(state);
+
+        mcpWritePin(mcpPin, state);
+    } else {
+        // Not one of the pins we handle here — keep a log for debugging
+        Serial.print("Blynk: unhandled virtual pin V"); Serial.println(vpin);
     }
 }
 

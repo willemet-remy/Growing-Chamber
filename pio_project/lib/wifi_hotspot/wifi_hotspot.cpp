@@ -6,7 +6,6 @@ const String DEFAULT_SSID = "Proximus-Home-612561"; // default SSID
 const String DEFAULT_PASSWORD = "[REDACTED_PASSWORD]"; // default password
 uint8_t counter = 0;
 
-// Read a line from Serial with timeout (ms). Returns empty string on timeout.
 String readSerialLine(unsigned long timeoutMs = 15000, bool echo = false, char maskChar = 0) {
     String s;
     unsigned long start = millis();

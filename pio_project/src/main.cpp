@@ -4,40 +4,19 @@
 #include "wifi_hotspot.h"
 #include "blynk_controller.h"
 #include "network.h"
-
+#include "pc_com.h"
 // true => Network AP mode; false => WiFi+Blynk mode
 static bool useNetworkMode = true;
 
 void setup() {
     Serial.begin(115200);
-    delay(5000); // wait for Serial monitor
+    delay(2000); // wait for Serial monitor
 
     // Mode selection: Network AP or WiFi (Blynk)
     // User can type 'N' for Network (AP + web UI) or 'W' for WiFi+Blynk. Default is WiFi.
     Serial.println("Choose mode: Wifi+Blynk or Network AP web UI. Type W or N within 10s (default: N):");
 
-    // Helper to read a single line from Serial with timeout
-    auto readSerialLineMain = [](unsigned long timeoutMs = 10000, bool echo = true) {
-        String s;
-        unsigned long start = millis();
-        while (millis() - start < timeoutMs) {
-            while (Serial.available()) {
-                char c = (char)Serial.read();
-                if (c == '\r') continue;
-                if (c == '\n') {
-                    if (echo) Serial.println();
-                    return s;
-                }
-                s += c;
-                if (echo) Serial.print(c);
-            }
-            delay(10);
-        }
-        if (echo) Serial.println();
-        return s;
-    };
-
-    String mode = readSerialLineMain(10000, true);
+    String mode = readSerialLine(3000, true, 0);
     mode.trim();
     char m = 0;
     if (mode.length() > 0) {
@@ -46,14 +25,7 @@ void setup() {
     }
 
     // Default: Network AP mode. If user types 'w' -> WiFi+Blynk mode.
-    useNetworkMode = (m != 'w');
-
    useNetworkMode = (m != 'w');
-
-    // Initialize MCP 
-    Serial.println("Initializing MCP...");
-    mcpInit();
-    Serial.println("MCP initialized");
 
     // Select operating mode
     if (useNetworkMode) {
@@ -79,6 +51,12 @@ void setup() {
             Serial.println("Network AP initialized");
         }
     }
+
+    // Initialize MCP 
+    Serial.println("Initializing MCP...");
+    mcpInit();
+    Serial.println("MCP initialized");
+
 }
 
 void loop() {

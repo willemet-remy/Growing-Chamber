@@ -16,17 +16,17 @@
       "zones": 0.6
     },
     "selection_filter": {
-      "dimensions": true,
-      "footprints": true,
-      "graphics": true,
-      "keepouts": true,
+      "dimensions": false,
+      "footprints": false,
+      "graphics": false,
+      "keepouts": false,
       "lockedItems": false,
-      "otherItems": true,
-      "pads": true,
-      "text": true,
+      "otherItems": false,
+      "pads": false,
+      "text": false,
       "tracks": true,
-      "vias": true,
-      "zones": true
+      "vias": false,
+      "zones": false
     },
     "visible_items": [
       "vias",
@@ -49,7 +49,7 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_fffffff5_57ff5f71",
+    "visible_layers": "ffffffff_ffffffff_ffffffff_77ff5f73",
     "zone_display_mode": 1
   },
   "git": {
@@ -87,16 +87,16 @@
       9
     ],
     "col_widths": [
-      66,
-      61,
+      44,
       41,
       27,
-      41,
-      41,
-      41,
-      29,
-      41,
-      41
+      18,
+      27,
+      27,
+      27,
+      19,
+      27,
+      27
     ],
     "custom_group_rules": [],
     "expanded_rows": [],

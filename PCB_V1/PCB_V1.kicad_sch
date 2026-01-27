@@ -4300,6 +4300,16 @@
 	)
 	(wire
 		(pts
+			(xy 214.63 101.6) (xy 218.44 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d0d774b-b9e8-4e73-a56d-c8fac917d4c2")
+	)
+	(wire
+		(pts
 			(xy 194.31 24.13) (xy 196.85 24.13)
 		)
 		(stroke
@@ -4550,6 +4560,16 @@
 	)
 	(wire
 		(pts
+			(xy 214.63 104.14) (xy 218.44 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aef4f31c-1ba2-4d17-bf85-5152943b91fa")
+	)
+	(wire
+		(pts
 			(xy 153.67 90.17) (xy 156.21 90.17)
 		)
 		(stroke
@@ -4677,16 +4697,6 @@
 			(type default)
 		)
 		(uuid "c5655fd2-6fbe-45ce-ba93-8f0019c5a108")
-	)
-	(wire
-		(pts
-			(xy 214.63 101.6) (xy 218.44 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5a395e8-9eaf-4b5a-a9a5-e2d9553c14ef")
 	)
 	(polyline
 		(pts
@@ -5128,16 +5138,6 @@
 		)
 		(uuid "fc629289-bb0c-445a-aafe-c9dcfb8d36d2")
 	)
-	(wire
-		(pts
-			(xy 214.63 104.14) (xy 218.44 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffe8d4e7-9bdd-4e89-a6e3-594aacb247ab")
-	)
 	(global_label "GPB4"
 		(shape output)
 		(at 259.08 134.62 0)
@@ -5358,7 +5358,7 @@
 			)
 		)
 	)
-	(global_label "GPA0"
+	(global_label "GPB0"
 		(shape output)
 		(at 259.08 101.6 0)
 		(fields_autoplaced yes)
@@ -5622,7 +5622,7 @@
 			)
 		)
 	)
-	(global_label "GPB0"
+	(global_label "GPBA0"
 		(shape output)
 		(at 259.08 124.46 0)
 		(fields_autoplaced yes)
@@ -5634,7 +5634,7 @@
 		)
 		(uuid "91c5d532-3ebf-4630-b0e0-30f83f7d80b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 267.0847 124.46 0)
+			(at 268.1733 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)

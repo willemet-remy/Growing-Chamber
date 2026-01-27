@@ -27,22 +27,28 @@ int scanI2C() {
 void mcpInit() {
     Wire.begin();
 
-    // Scan for devices first and get address
-    int addr = scanI2C();
+    while (true) {  // Infinite loop until a device is found
+        int addr = scanI2C();
+        if (addr < 0) {
+            Serial.println("No MCP device found. Restarting scan...");
+            delay(2000);
+            continue;  // Skip the rest of the loop and scan again
+        }
 
-    if (addr < 0) {
-        Serial.println("No MCP device found. Restarting microcrontroller...");
-        delay(2000);
-        ESP.restart();
+        Serial.print("Initializing MCP at address 0x");
+        Serial.println(addr, HEX);
+
+        if (!mcp.begin_I2C((uint8_t)addr)) {
+            Serial.println("MCP23X17 initialization failed at that address! Restarting scan...");
+            delay(2000);
+            continue;  // Skip the rest of the loop and scan again
+        }
+
+        break;  // Exit the loop and continue with the rest of setup()
     }
 
-    Serial.print("Initializing MCP at address 0x"); Serial.println(addr, HEX);
-    if (!mcp.begin_I2C((uint8_t)addr)) {
-        Serial.println("MCP23X17 initialization failed at that address! Restarting microcrontroller...");
-        delay(2000);
-        ESP.restart();
-    }
-
+    // Rest of your setup code here
+    Serial.println("MCP23X17 initialized successfully!");
     // Set all pins to OUTPUT and LOW
     for (int i = 0; i < 16; i++) {
         mcp.pinMode(i, OUTPUT);

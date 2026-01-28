@@ -34,8 +34,6 @@ void network_loop() {
   WiFiClient client = server.available();
   if (!client) return;
 
-  Serial.println("New client connected");
-
   unsigned long startTime = millis();
   String request;
 

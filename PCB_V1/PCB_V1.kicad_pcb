@@ -7656,7 +7656,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "100"
 			(at 5.08 4.5 90)
 			(layer "F.SilkS")
 			(uuid "9d9ce141-bb50-40b6-8e6a-e10ff4516c3b")
@@ -23385,7 +23385,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100k"
 			(at 5.08 5 90)
 			(layer "F.SilkS")
 			(uuid "6eaba5ad-69a0-4f5e-a1a7-893488e82a27")

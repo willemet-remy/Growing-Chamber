@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 pio_project/.pio
 pio_project/.vscode/.browse.c_cpp.db*
 pio_project/.vscode/c_cpp_properties.json
 pio_project/.vscode/launch.json
 .pio_project/vscode/ipch
-=======
 arduino-esp32
->>>>>>> master

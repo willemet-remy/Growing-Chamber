@@ -221,6 +221,7 @@
                 "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/pc_com",
                 "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/wifi_eduroam",
                 "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/wifi_hotspot",
+                "C:/Users/rwillemet/.platformio/lib/SparkFun VL53L1X 4m Laser Distance Sensor/src",
                 "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/ArduinoOTA/src",
                 "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/AsyncUDP/src",
                 "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/BLE/src",
@@ -470,6 +471,7 @@
                     "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/pc_com",
                     "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/wifi_eduroam",
                     "C:/Users/rwillemet/Repos/Growing_chamber/pio_project/lib/wifi_hotspot",
+                    "C:/Users/rwillemet/.platformio/lib/SparkFun VL53L1X 4m Laser Distance Sensor/src",
                     "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/ArduinoOTA/src",
                     "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/AsyncUDP/src",
                     "C:/Users/rwillemet/.platformio/packages/framework-arduinoespressif32/libraries/BLE/src",
@@ -505,7 +507,7 @@
                 ]
             },
             "defines": [
-                "PLATFORMIO=60118",
+                "PLATFORMIO=60119",
                 "ARDUINO_NANO_ESP32",
                 "BOARD_HAS_PSRAM",
                 "USB_MANUFACTURER=\"Arduino\"",

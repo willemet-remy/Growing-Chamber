@@ -1,6 +1,28 @@
-pio_project/.pio
+# PlatformIO and editor artefacts
+pio_project/.pio/
+software/firmware/.pio/
 pio_project/.vscode/.browse.c_cpp.db*
 pio_project/.vscode/c_cpp_properties.json
 pio_project/.vscode/launch.json
-.pio_project/vscode/ipch
-arduino-esp32
+software/firmware/.vscode/.browse.c_cpp.db*
+software/firmware/.vscode/c_cpp_properties.json
+software/firmware/.vscode/launch.json
+**/ipch/
+
+# Local credentials and private certificates
+**/wifi_credentials.h
+**/README.md
+**/*.pem
+**/*.key
+**/.env
+**/.env.*
+
+# Local history and KiCad session files
+.Rhistory
+**/*-backups/
+**/_autosave-*
+**/fp-info-cache
+**/*.kicad_prl
+
+# Large upstream framework source is retrieved by PlatformIO when needed
+arduino-esp32/

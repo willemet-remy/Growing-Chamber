@@ -1,0 +1,16 @@
+Reference,Qty,Value,Footprint,Description,Manufacturer,MPN,Notes
+"C1,C2",2,100 nF,C_0805,"Ceramic Capacitor, X7R, 50V, ±10%",TBD,TBD,Decoupling
+C3,1,47 µF,C_0805,"Ceramic Capacitor, X5R/X7R, voltage TBD",TBD,TBD,Bulk capacitor
+C4,1,10 µF,C_0805,"Ceramic Capacitor, X5R, voltage TBD",TBD,TBD,Bulk capacitor
+D1-D12,12,B130-E3,SMA,"Schottky Diode, 30V, 1A",Vishay,B130-E3/61T,Output protection
+D13-D25,13,LED 0805,LED_0805,"LED, color TBD",TBD,TBD,Status indicators
+J2,1,JST-XH 2P,B2B-XH-A,"Power Connector, 2-pin, vertical",JST,B2B-XH-A,Power input
+J3,1,JST-XH 4P,B4B-XH-A,"MCU Connector, 4-pin, vertical",JST,B4B-XH-A,I²C + power
+JST XH1-XH12,12,JST-XH 2P,B2B-XH-A,"Output Connector, 2-pin, vertical",JST,B2B-XH-A,Channel outputs
+Q1-Q12,12,AO3400A,SOT-23,"N-Channel MOSFET, 30V, 5.7A",AOS,AO3400A,Low-side switch
+"R1,R3,R5,R7,R9,R11,R13,R15,R17,R19,R21,R23",12,100 ?,R_0805,"Resistor, ±1%, 125mW",TBD,TBD,LED current limit
+"R2,R4,R6,R8,R10,R12,R14,R16,R18,R20,R22,R24,R37",13,2.2 k?,R_0805,"Resistor, ±1%, 125mW",TBD,TBD,Gate/Pull resistor
+R33,1,10 k?,R_0805,"Resistor, ±1%, 125mW",TBD,TBD,Pull-up/down
+"R34,R35,R36",3,100 k?,R_0805,"Resistor, ±1%, 125mW",TBD,TBD,Address selection
+SW2,1,DIP Switch 3-pos,DIP-3,"SPST DIP Switch, 3-position",TBD,TBD,MCP23017 address
+U1,1,MCP23017-E/ML,QFN-28,16-bit I²C GPIO Expander,Microchip,MCP23017-E/ML,Main controller

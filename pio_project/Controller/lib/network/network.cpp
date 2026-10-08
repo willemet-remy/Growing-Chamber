@@ -3,7 +3,7 @@
 
 //   Network configuration
 const char* ssid     = "ESP32-Growing-Chamber";
-const char* password = "sampling123";
+const char* password = ""; // Empty for open AP or provide secure passphrase
 
 WiFiServer server(80);
 

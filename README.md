@@ -1,7 +1,8 @@
 # Growing Chamber Gas-Exchange Automation (SENSE PCB V2.0)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Hardware: SENSE PCB V2.0](https://img.shields.io/badge/Hardware-SENSE%20PCB%20V2.0-blue.svg)](hardware/pcb/PCB_V2/)
+[![Hardware: CERN-OHL-P v2](https://img.shields.io/badge/Hardware-CERN--OHL--P%20v2-blue.svg)](LICENSE)
+[![Software: CC0-1.0](https://img.shields.io/badge/Software-CC0--1.0%20Public%20Domain-lightgrey.svg)](LICENSE)
+[![Hardware: SENSE PCB V2.0](https://img.shields.io/badge/Hardware-SENSE%20PCB%20V2.0-brightgreen.svg)](hardware/pcb/PCB_V2/)
 [![PlatformIO ESP32](https://img.shields.io/badge/Firmware-ESP32%20%2F%20PlatformIO-green.svg)](firmware/)
 
 An open-source hardware and software automation system for multi-chamber plant gas-exchange measurements. The system periodically routes air from multiple plant growing chambers into a shared high-precision gas analyser (\(\text{CO}_2\), \(\text{H}_2\text{O}\), \(\text{CH}_4\), \(\text{N}_2\text{O}\)), using a designated flush/control valve between measurements to prevent line contamination and maintain calibration zero.
@@ -111,7 +112,7 @@ Growing_chamber/
 │   ├── raw/                    Immutable analyser exports and controller event logs
 │   ├── processed/              Derived and quality-controlled measurement sets
 │   └── metadata/               Chamber maps and campaign run configurations
-├── LICENSE                     MIT License
+├── LICENSE                     Dual License: CERN-OHL-P v2 (Hardware) & CC0-1.0 (Software)
 └── README.md
 ```
 
@@ -160,4 +161,8 @@ python gui_app.py
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project utilizes separate licensing for hardware designs and software:
+
+- **Hardware Designs** (`hardware/`): Licensed under the **[CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P v2)](LICENSE)**.
+  - Copyright © 2026 **Rémy Willemet**, **Rens Accou**.
+- **Software & Firmware** (`firmware/`, `software/`, companion scripts): Dedicated to the **Public Domain** under **[Creative Commons CC0 1.0 Universal](LICENSE)** (or The Unlicense) with no copyright reserved.

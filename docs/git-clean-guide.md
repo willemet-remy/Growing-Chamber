@@ -4,9 +4,9 @@
 > **CRITICAL SECURITY REQUIREMENT BEFORE MAKING REPOSITORY PUBLIC**
 >
 > Prior commits in this repository's Git history contained plain-text credentials, including:
-> - Institutional email and Wi-Fi credentials (`remy.willemet@ugent.be`) in `wifi_credentials.h`
-> - Home Wi-Fi network SSIDs and WPA2 passwords (`[REDACTED_PASSWORD]`) in `wifi_hotspot.cpp` & `Mqtt ESP32/src/main.cpp`
-> - Private Raspberry Pi server and MQTT passwords (`[REDACTED_PASSWORD]`, `README.md`)
+> - Institutional email and Wi-Fi credentials in `wifi_credentials.h`
+> - Wi-Fi network SSIDs and WPA2 passwords in legacy sketch files
+> - Raspberry Pi server and MQTT passwords in legacy files
 >
 > Simply deleting or modifying these files in a new commit **does not remove them from Git history**. Anyone viewing a public GitHub repository can browse previous commits or inspect raw blobs to retrieve them.
 >
@@ -47,11 +47,8 @@ git filter-repo --invert-paths \
 You can also replace all occurrences of specific password strings across all files and commit messages by creating a `replace-expressions.txt` file:
 
 ```text
-[REDACTED_PASSWORD]==>[REDACTED_PASSWORD]
-[REDACTED_PASSWORD]==>[REDACTED_PASSWORD]
-[REDACTED_PASSWORD]==>[REDACTED_PASSWORD]
-[REDACTED_PASSWORD]==>[REDACTED_PASSWORD]
-[REDACTED_TOKEN]==>[REDACTED_TOKEN]
+OLD_PASSWORD==>REDACTED
+MY_PRIVATE_KEY==>REDACTED
 ```
 
 Then run:

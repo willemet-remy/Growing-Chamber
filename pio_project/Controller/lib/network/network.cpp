@@ -3,7 +3,7 @@
 
 //   Network configuration
 const char* ssid     = "ESP32-Growing-Chamber";
-const char* password = "[REDACTED_PASSWORD]";
+const char* password = "sampling123";
 
 WiFiServer server(80);
 

@@ -2,8 +2,8 @@
 #include <BlynkSimpleEsp32.h>
 #include "mcp_controller.h"
 
-// Blynk credentials (keep secret in real project or use platformio build flags)
-static const char* BLYNK_AUTH_TOKEN = "[REDACTED_TOKEN]";
+// Blynk credentials (placeholder)
+static const char* BLYNK_AUTH_TOKEN = "YOUR_BLYNK_AUTH_TOKEN";
 
 static String _authToken;
 static unsigned long _lastReconnectAttempt = 0;

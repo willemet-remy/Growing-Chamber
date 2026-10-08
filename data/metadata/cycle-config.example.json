@@ -1,0 +1,12 @@
+{
+  "campaign_id": "CAMPAIGN_2026_01",
+  "hardware_revision": "SENSE PCB V2.0",
+  "flush_channel": 5,
+  "flush_duration_s": 60,
+  "sample_duration_s": 180,
+  "rest_duration_s": 0,
+  "max_cycles": 0,
+  "active_chambers": [6, 7, 8, 9, 10, 11, 12],
+  "analyzer_model": "Infrared Gas Analyser (CO2/H2O)",
+  "flow_rate_sccm": 500
+}

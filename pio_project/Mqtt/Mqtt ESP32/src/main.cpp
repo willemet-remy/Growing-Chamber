@@ -2,15 +2,15 @@
 #include <PubSubClient.h>
 #include <ArduinoJson.h>  // Include the ArduinoJson library
 
-// WiFi credentials
-const char* ssid = "Proximus-Home-612561";
-const char* password = "[REDACTED_PASSWORD]";
+// WiFi credentials (placeholders)
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
-// MQTT broker settings
-const char* mqtt_server = "192.168.129.36"; // Raspberry Pi IP
-const char* mqtt_topic = "Thuis";
-const char* mqtt_username = "remypi";
-const char* mqtt_password = "[REDACTED_PASSWORD]";
+// MQTT broker settings (placeholders)
+const char* mqtt_server = "192.168.1.100";
+const char* mqtt_topic = "growing_chamber/sensors";
+const char* mqtt_username = "mqtt_user";
+const char* mqtt_password = "mqtt_password";
 
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);

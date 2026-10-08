@@ -1,10 +1,18 @@
 # PlatformIO and editor artefacts
+**/.pio/
+firmware/.pio/
 pio_project/.pio/
 software/firmware/.pio/
 **/.vscode/.browse.c_cpp.db*
 **/.vscode/c_cpp_properties.json
 **/.vscode/launch.json
 **/ipch/
+
+# Python cache artefacts
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
 
 # Local credentials and private certificates
 **/wifi_credentials.h
@@ -20,6 +28,7 @@ software/firmware/.pio/
 **/_autosave-*
 **/fp-info-cache
 **/*.kicad_prl
+**/*.lck
 
 # Large upstream framework source is retrieved by PlatformIO when needed
 arduino-esp32/

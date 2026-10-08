@@ -1,0 +1,9 @@
+Chamber_ID,Valve_Channel,Hardware_Connector,Role,Description
+REF_AIR,5,JST_XH5,FLUSH_CONTROL,Ambient reference / line flush
+CH_01,6,JST_XH6,SAMPLE,Growth Chamber 1 - Tomato Batch A
+CH_02,7,JST_XH7,SAMPLE,Growth Chamber 2 - Tomato Batch B
+CH_03,8,JST_XH8,SAMPLE,Growth Chamber 3 - Arabidopsis Wild Type
+CH_04,9,JST_XH9,SAMPLE,Growth Chamber 4 - Arabidopsis Mutant
+CH_05,10,JST_XH10,SAMPLE,Growth Chamber 5 - Wheat Control
+CH_06,11,JST_XH11,SAMPLE,Growth Chamber 6 - Wheat Drought Stress
+CH_07,12,JST_XH12,SAMPLE,Growth Chamber 7 - Empty Reference Chamber

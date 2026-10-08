@@ -2,8 +2,8 @@
 #include "wifi_hotspot.h"
 
 // Default credentials used when user doesn't pick a network or provides no password.
-const String DEFAULT_SSID = "Proximus-Home-612561"; // default SSID
-const String DEFAULT_PASSWORD = "[REDACTED_PASSWORD]"; // default password
+const String DEFAULT_SSID = "YOUR_WIFI_SSID"; // default SSID placeholder
+const String DEFAULT_PASSWORD = "YOUR_WIFI_PASSWORD"; // default password placeholder
 uint8_t counter = 0;
 
 

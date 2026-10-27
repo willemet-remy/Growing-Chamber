@@ -1,168 +1,90 @@
-# Growing Chamber Gas-Exchange Automation (SENSE PCB V2.0)
+# Growing chamber gas sampling system
 
-[![Hardware: CERN-OHL-P v2](https://img.shields.io/badge/Hardware-CERN--OHL--P%20v2-blue.svg)](LICENSE)
-[![Software: CC0-1.0](https://img.shields.io/badge/Software-CC0--1.0%20Public%20Domain-lightgrey.svg)](LICENSE)
-[![Hardware: SENSE PCB V2.0](https://img.shields.io/badge/Hardware-SENSE%20PCB%20V2.0-brightgreen.svg)](hardware/pcb/PCB_V2/)
-[![PlatformIO ESP32](https://img.shields.io/badge/Firmware-ESP32%20%2F%20PlatformIO-green.svg)](firmware/)
+This project automates the selection of gas lines from several plant chambers so they can be sampled by one shared gas analyser. An ESP32 controls a solenoid valve manifold through the SENSE PCB V2.0.
 
-An open-source hardware and software automation system for multi-chamber plant gas-exchange measurements. The system periodically routes air from multiple plant growing chambers into a shared high-precision gas analyser (\(\text{CO}_2\), \(\text{H}_2\text{O}\), \(\text{CH}_4\), \(\text{N}_2\text{O}\)), using a designated flush/control valve between measurements to prevent line contamination and maintain calibration zero.
+The controller switches the gas path and records when each line is selected. The analyser and sampling pump are separate parts of the setup; this project does not read analyser measurements.
 
-![Hardware Assembly](assets/images/hardware-assembly-overview.jpeg)
-*Figure 1: Complete hardware setup featuring SENSE PCB V2.0 and the 12-station SMC solenoid valve manifold.*
+![Assembled system with the PCB and valve manifold](assets/images/hardware-assembly-overview.jpeg)
 
-![PCB V2 3D Model](assets/images/pcb-v2.png)
-*Figure 2: SENSE PCB V2.0 3D Rendering.*
+*The assembled setup: SENSE PCB V2.0 connected to an SMC VV100 valve manifold.*
 
----
+## How it works
 
-## Measurement Concept & Gas Routing
+Each chamber and the reference or flush line connects to its own valve on the manifold. The manifold joins those lines at a common outlet leading to the sampling pump and analyser. Opening one valve at a time selects which line the pump draws from.
 
-Single-analyzer setups require deterministic multiplexing. The controller selects one chamber line at a time, energizes the corresponding manifold valve, and flushes the lines before sampling to eliminate pneumatic dead-volume memory effects:
+The ESP32 talks to an MCP23017 I/O expander on the PCB over I²C. The expander controls a MOSFET driver for each valve. The board has 12 outputs; in the pictured setup, stations 1–4 are blanked, station 5 is the flush/reference line, and stations 6–12 serve seven chambers.
+
+A sampling round follows this sequence:
 
 ```text
-Growing Chamber 1 ──┐
-Growing Chamber 2 ──┼──> [ SMC VV100 MANIFOLD ] ──> Sampling Pump ──> Gas Analyser
-      ...         ──┤           ▲
-Growing Chamber 7 ──┤           │ (I2C / Low-side MOSFETs)
-Flush / Ref Line  ──┘   [ SENSE PCB V2.0 ]
-                                ▲
-                                │ (I2C / Serial / Wi-Fi)
-                        [ Arduino Nano ESP32 ]
-                                ▲
-                        ┌───────┴───────┐
-                        │               │
-                 Embedded Web UI   PC Companion App
-               (192.168.4.1 AP)   (CSV Data Logger)
+Flush/reference line → Chamber 1 → Flush/reference line → Chamber 2 → …
 ```
 
-### Flush Between Every Chamber
-To eliminate cross-chamber contamination:
-$$\text{Flush} \longrightarrow \text{Chamber 1} \longrightarrow \text{Flush} \longrightarrow \text{Chamber 2} \longrightarrow \text{Flush} \longrightarrow \dots \longrightarrow \text{Rest} \longrightarrow \text{Repeat}$$
+The controller holds each line open for a configured time. Flushing between chambers helps clear gas left in the shared manifold, tubing, and analyser cell before the next chamber is sampled. After the enabled chambers have been visited, the controller can pause for a configured rest period or begin another round.
 
-See [the Gas Sampling Guide](docs/gas-sampling-guide.md) for flow calculations, purge timings, and analyzer calibration guidelines.
+The flush line needs to be connected to a suitable gas source for your experiment, such as ambient air, zero gas, or a reference gas. The right source and flush duration depend on your plumbing and measurement protocol.
 
----
+## What’s in this repository
 
-## User Interfaces
+- `hardware/pcb/PCB_V2/` — KiCad schematic and board files, bill of materials, and fabrication outputs for SENSE PCB V2.0.
+- `hardware/pcb/PCB_V1/` — earlier board revision.
+- `hardware/cad/` — mechanical CAD files.
+- `firmware/` — ESP32 firmware, including the cycle controller, web dashboard, and serial commands.
+- `software/pc_app/` — Python desktop GUI and command-line client for controlling the firmware and logging valve events.
+- `docs/` — hardware, software, and gas sampling notes.
+- `assets/images/` — project photos and PCB views.
 
-This system provides two independent, feature-complete control interfaces:
+![SENSE PCB V2.0](assets/images/pcb-v2.png)
 
-### 1. Embedded Web Dashboard (Zero Installation)
-The ESP32 firmware hosts a standalone, responsive web application served directly from flash memory.
-- **Wi-Fi Access Point**: Connect directly to `GrowingChamber-Valves` (no local router or internet needed).
-- **Web Address**: Open `http://192.168.4.1/` in any browser on a phone, tablet, or laptop.
-- **Visual Manifold**: Real-time interactive 12-station schematic showing energized valves with LED animations.
-- **Live Cycle Monitor**: Large countdown clock, phase label, round number, and active chamber indicator.
-- **Controls**: Start, Pause, Resume, Emergency Stop, and manual valve toggle testing with single-valve interlock.
-- **Flash Persistence**: Timings and chamber configurations save to ESP32 Flash (NVS) and persist across power cycles.
-- **Event Logging**: Built-in event table with one-click **Export CSV** download.
+*PCB V2.0 rendering.*
 
-### 2. Python Desktop Companion (`software/pc_app/`)
-A cross-platform desktop application designed for laboratory PCs connected via USB Serial or Wi-Fi:
-- **Synchronized Data Logging**: Automatically logs timestamped switching events directly to `data/raw/` in CSV format, ready for timestamp correlation with your gas analyzer's raw output.
-- **Interactive GUI**: Full graphical control panel (`python gui_app.py`).
-- **Command-Line Interface (CLI)**: Scriptable headless CLI (`python cli.py --port COM3 start`) for batch runs and scheduling.
+## Hardware at a glance
 
-See [the Software & UI Guide](docs/software-guide.md) for full instructions.
+- Arduino Nano ESP32 is the configured default controller; PlatformIO environments for ESP32-S3 and ESP32 DevKit boards are also included.
+- MCP23017 I²C expander, with address selected by the board’s DIP switch.
+- Twelve low-side MOSFET valve drivers with flyback diodes and channel indicator LEDs.
+- 24 V DC supply for the solenoid coils, connected separately from the controller’s 3.3 V logic supply.
+- Current manifold arrangement: channels 1–4 unused, channel 5 flush/reference, channels 6–12 chambers 1–7.
 
----
+See [Hardware documentation](docs/hardware.md) for the connector pinout, channel mapping, and wiring details. The [gas sampling guide](docs/gas-sampling-guide.md) covers the plumbing concept and timing considerations.
 
-## Hardware Overview: SENSE PCB V2.0
+## Getting started
 
-> [!IMPORTANT]
-> **Active Hardware Revision**: `hardware/pcb/PCB_V2/` is the active, verified production revision. `PCB_V1/` is preserved as a legacy prototype.
+### Build and upload the firmware
 
-- **Microcontroller**: Arduino Nano ESP32 (or ESP32-S3 / DevKit).
-- **I/O Expander**: Microchip MCP23017-E/ML (QFN-28) over I²C (`0x20` to `0x27`, set via onboard DIP switch).
-- **12 Actuator Outputs**: AO3400A N-channel MOSFETs (30V, 5.7A rating) switching low-side ground.
-- **Inductive Suppression**: Dedicated Vishay B130-E3 Schottky flyback diodes per channel.
-- **Indicators**: 12 surface-mount green LEDs for visual channel status.
-- **Pneumatics**: Directly interfaces with 12-station **SMC VV100 series** valve manifolds.
-  - *Current setup*: 8 stations populated (Valves 5–12) with 4 blanking plates (Valves 1–4).
-  - Valve 5 is designated as the default Flush/Zero line; Valves 6–12 connect to Chambers 1–7.
+Install [PlatformIO](https://platformio.org/) and connect the ESP32 over USB. From the repository root, run:
 
-See [Hardware Documentation](docs/hardware.md) for schematics, connector pinouts, and BOM details.
-
----
-
-## Repository Structure
-
-```text
-Growing_chamber/
-├── assets/images/              Photos, 3D renderings, and schematic illustrations
-├── docs/
-│   ├── hardware.md             PCB V2 schematic, pinout, wiring, and assembly
-│   ├── gas-sampling-guide.md   Pneumatic architecture, flushing strategy & analyzer sync
-│   ├── software-guide.md       Firmware upload, Web Dashboard, and API reference
-│   ├── git-clean-guide.md      Security guide for scrubbing history before going public
-│   ├── data-management-plan.md Scientific data traceability plan
-│   └── software-roadmap.md     Roadmap & development milestones
-├── hardware/
-│   ├── pcb/
-│   │   ├── PCB_V2/             ★ ACTIVE production revision (KiCad, BOM, Gerbers)
-│   │   └── PCB_V1/             Legacy prototype revision
-│   └── cad/Fusion_360/         3D models for manifold mounts & brackets
-├── firmware/                   ★ Production ESP32 firmware (PlatformIO)
-│   ├── platformio.ini          Build configurations for Nano ESP32, S3, DevKit
-│   ├── include/config.h        Hardware pinouts, default cycle timings & channels
-│   └── src/                    State machine, valve manager, web server & CLI
-├── software/
-│   └── pc_app/                 ★ Python Desktop GUI, CLI & synchronized CSV logger
-├── data/
-│   ├── raw/                    Immutable analyser exports and controller event logs
-│   ├── processed/              Derived and quality-controlled measurement sets
-│   └── metadata/               Chamber maps and campaign run configurations
-├── LICENSE                     Dual License: CERN-OHL-P v2 (Hardware) & CC0-1.0 (Software)
-└── README.md
-```
-
----
-
-## Getting Started
-
-### 1. Flash the ESP32 Firmware
-Ensure [PlatformIO](https://platformio.org/) is installed, connect the ESP32 via USB-C, and run:
-
-```powershell
-# Build and upload to Arduino Nano ESP32
+```sh
+pio run -d firmware -e nanoesp32
 pio run -d firmware -e nanoesp32 --target upload
-
-# Open Serial Monitor
-pio device monitor -b 115200
 ```
 
-### 2. Connect to the Web UI
-1. Connect your computer or phone to Wi-Fi SSID **`GrowingChamber-Valves`**.
-2. Open your browser and navigate to **`http://192.168.4.1/`**.
-3. Verify valve operation and press **Start Cycle**.
+For another supported board, replace `nanoesp32` with the appropriate environment from `firmware/platformio.ini`.
 
-### 3. Run the PC Companion App
-```bash
+### Connect to the controller
+
+The firmware starts a Wi-Fi access point named `GrowingChamber-Valves`. Connect to it and open [http://192.168.4.1/](http://192.168.4.1/) in a browser to view the dashboard. The default access point is open; change the firmware configuration if that does not suit your lab.
+
+The dashboard lets you configure the flush channel, enabled chamber channels, and phase durations, then start, pause, resume, or stop a cycle. Configuration is stored on the ESP32 between restarts. The firmware also accepts commands over USB serial.
+
+### Optional: desktop app
+
+The Python app can control the ESP32 over USB serial or Wi-Fi and save valve event logs. To install and launch the GUI:
+
+```sh
 cd software/pc_app
 pip install -r requirements.txt
 python gui_app.py
 ```
 
----
+See the [software guide](docs/software-guide.md) for connection details and command examples.
 
-## Security Notice Before Making Public
+## Notes before using the design
 
-> [!CAUTION]
-> If this repository previously contained private credentials (such as institutional emails or Wi-Fi passwords) in earlier Git commits, simply modifying current files does not erase them from commit history.
->
-> Please follow the step-by-step instructions in [Git History Sanitation Guide](docs/git-clean-guide.md) to purge secrets from your Git history before setting the GitHub repository to **Public**.
+This repository contains design files and example firmware, not a turnkey measurement system. You will need a compatible valve manifold, tubing, pump, analyser, power supplies, and a sampling protocol suited to your experiment. Check the board files and component ratings against the valves and supply you plan to use before assembling the hardware.
 
----
-
-## Authors
-
-- **Rémy Willemet** – *ILVO / Ghent University* – [remy.willemet@ilvo.vlaanderen.be](mailto:remy.willemet@ilvo.vlaanderen.be)
-- **Rens Accou**
+The firmware’s default mapping and cycle settings are in [config.h](firmware/include/config.h). Defaults use channel 5 for flushing and channels 6–12 for chambers, with 60 seconds of flushing and 180 seconds of sampling per chamber. These are starting values; set durations based on your system’s flow rate, internal volume, and analyser response.
 
 ## License
 
-This project utilizes separate licensing for hardware designs and software:
-
-- **Hardware Designs** (`hardware/`): Licensed under the **[CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P v2)](LICENSE)**.
-  - Copyright © 2026 **Rémy Willemet**, **Rens Accou**.
-- **Software & Firmware** (`firmware/`, `software/`, companion scripts): Dedicated to the **Public Domain** under **[Creative Commons CC0 1.0 Universal](LICENSE)** (or The Unlicense) with no copyright reserved.
+The hardware design and software have separate licenses. Hardware files are licensed under CERN-OHL-P v2; firmware and software are dedicated to the public domain under CC0 1.0. See [LICENSE](LICENSE) for the license texts.
